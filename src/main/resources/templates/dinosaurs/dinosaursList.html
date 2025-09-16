@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'dinosaurs')}">
+
+<body>
+    <h2 th:text="#{dinosaurs}">Dinosaurs</h2>
+
+    <table id="dinosaurs" class="table table-striped">
+        <thead>
+            <tr>
+                <th th:text="#{name}" style="width: 150px;">Name</th>
+                <th th:text="#{species}" style="width: 200px;">Species</th>
+                <th th:text="#{sex}">Sex</th>
+                <th th:text="#{countryOfOrigin}">Country of Origin</th>
+                <th th:text="#{numberOfScales}">Number of Scales</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="dinosaur : ${listDinosaurs}">
+                <td>
+                    <a th:href="@{/dinosaurs/__${dinosaur.id}__}" th:text="${dinosaur.name}" />
+                </td>
+                <td th:text="${dinosaur.species}" />
+                <td th:text="${dinosaur.sex}" />
+                <td th:text="${dinosaur.countryOfOrigin}" />
+                <td th:text="${dinosaur.numberOfScales}" />
+            </tr>
+        </tbody>
+    </table>
+    <div th:if="${totalPages > 1}">
+        <span th:text="#{pages}">Pages:</span>
+        <span>[</span>
+        <span th:each="i: ${#numbers.sequence(1, totalPages)}">
+            <a th:if="${currentPage != i}" th:href="@{'/dinosaurs?page=' + ${i}}">[[${i}]]</a>
+            <span th:unless="${currentPage != i}">[[${i}]]</span>
+        </span>
+        <span>]&nbsp;</span>
+        <span>
+            <a th:if="${currentPage > 1}" th:href="@{'/dinosaurs?page=1'}" th:title="#{first}" class="fa fa-fast-backward"></a>
+            <span th:unless="${currentPage > 1}" th:title="#{first}" class="fa fa-fast-backward"></span>
+        </span>
+        <span>
+            <a th:if="${currentPage > 1}" th:href="@{'/dinosaurs?page=__${currentPage - 1}__'}" th:title="#{previous}"
+                class="fa fa-step-backward"></a>
+            <span th:unless="${currentPage > 1}" th:title="#{previous}" class="fa fa-step-backward"></span>
+        </span>
+        <span>
+            <a th:if="${currentPage < totalPages}" th:href="@{'/dinosaurs?page=__${currentPage + 1}__'}" th:title="#{next}"
+                class="fa fa-step-forward"></a>
+            <span th:unless="${currentPage < totalPages}" th:title="#{next}" class="fa fa-step-forward"></span>
+        </span>
+        <span>
+            <a th:if="${currentPage < totalPages}" th:href="@{'/dinosaurs?page=__${totalPages}__'}" th:title="#{last}"
+                class="fa fa-fast-forward"></a>
+            <span th:unless="${currentPage < totalPages}" th:title="#{last}" class="fa fa-fast-forward"></span>
+        </span>
+    </div>
+</body>
+
+</html>

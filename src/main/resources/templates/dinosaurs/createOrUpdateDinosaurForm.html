@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'dinosaurs')}">
+
+<body>
+<h2 th:text="#{dinosaur}">Dinosaur</h2>
+<form th:object="${dinosaur}" class="form-horizontal" id="add-dinosaur-form" method="post">
+  <div class="form-group has-feedback">
+    <input th:replace="~{fragments/inputField :: input (#{name}, 'name', 'text')}" />
+    <input th:replace="~{fragments/inputField :: input (#{species}, 'species', 'text')}" />
+    <input th:replace="~{fragments/inputField :: input (#{sex}, 'sex', 'text')}" />
+    <input th:replace="~{fragments/inputField :: input (#{countryOfOrigin}, 'countryOfOrigin', 'text')}" />
+    <input th:replace="~{fragments/inputField :: input (#{numberOfScales}, 'numberOfScales', 'number')}" />
+  </div>
+  <div class="form-group">
+    <div class="col-sm-offset-2 col-sm-10">
+      <button th:with="text=${#strings.equals(dinosaur.id, null)} ? #{addDinosaur} : #{updateDinosaur}" class="btn btn-primary" type="submit"
+              th:text="${text}">Add Dinosaur</button>
+    </div>
+  </div>
+</form>
+</body>
+
+</html>
