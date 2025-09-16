@@ -51,3 +51,22 @@ INSERT INTO visits VALUES (default, 7, '2013-01-01', 'rabies shot');
 INSERT INTO visits VALUES (default, 8, '2013-01-02', 'rabies shot');
 INSERT INTO visits VALUES (default, 8, '2013-01-03', 'neutered');
 INSERT INTO visits VALUES (default, 7, '2013-01-04', 'spayed');
+
+-- Insert data into dinosaur table
+INSERT INTO dinosaur VALUES (default, 'Tyrannosaurus', 'Tyrannosaurus', 'Male', 'USA', 2345);
+INSERT INTO dinosaur VALUES (default, 'Velociraptor', 'Velociraptor', 'Female', 'Canada', 1234);
+INSERT INTO dinosaur VALUES (default, 'Triceratops', 'Triceratops', 'Male', 'Mexico', 2567);
+INSERT INTO dinosaur VALUES (default, 'Brachiosaurus', 'Brachiosaurus', 'Male', 'Russia', 3456);
+INSERT INTO dinosaur VALUES (default, 'Stegosaurus', 'Stegosaurus', 'Male', 'Australia', 1987);
+INSERT INTO dinosaur VALUES (default, 'Pterodactyl', 'Pterodactyl', 'Female', 'New Zealand', 3210);
+INSERT INTO dinosaur VALUES (default, 'Ankylosaurus', 'Ankylosaurus', 'Male', 'Argentina', 4567);
+INSERT INTO dinosaur VALUES (default, 'Parasaurolophus', 'Parasaurolophus', 'Female', 'India', 2341);
+INSERT INTO dinosaur VALUES (default, 'Spinosaurus', 'Spinosaurus', 'Male', 'Russia', 3456);
+INSERT INTO dinosaur VALUES (default, 'Dilophosaurus', 'Dilophosaurus', 'Male', 'South Africa', 1098);
+INSERT INTO dinosaur VALUES (default, 'Pachycephalosaurus', 'Pachycephalosaurus', 'Female', 'China', 2134);
+INSERT INTO dinosaur VALUES (default, 'Allosaurus', 'Allosaurus', 'Male', 'Brazil', 3421);
+INSERT INTO dinosaur VALUES (default, 'Deinonychus', 'Deinonychus', 'Female', 'Russia', 5678);
+INSERT INTO dinosaur VALUES (default, 'Iguanodon', 'Iguanodon', 'Male', 'Madagascar', 2345);
+INSERT INTO dinosaur VALUES (default, 'Styracosaurus', 'Styracosaurus', 'Male', 'Peru', 1234);
+INSERT INTO dinosaur VALUES (default, 'Compsognathus', 'Compsognathus', 'Female', 'Russia', 3456);
+INSERT INTO dinosaur VALUES (default, 'Diplodocus', 'Diplodocus', 'Male', 'Chile', 4567);
